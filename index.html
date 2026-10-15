@@ -1,0 +1,405 @@
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Mohamed Hafez — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   DESIGN PLAN
+   Layout: single-column technical dossier — a fixed-width "schematic
+   sheet" rhythm (section rule, numbered index, card grid) evoking an
+   engineering spec sheet rather than a marketing landing page.
+   Color: near-black blueprint ground, cyan as the working accent
+   (traces/wires), amber reserved for "private / case-study" status.
+   Type: IBM Plex Mono for display/labels (schematic callouts),
+   IBM Plex Sans for body (readable prose).
+   ============================================================ */
+:root {
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --surface-2: #eef0f3;
+  --border: #d7dbe2;
+  --fg: #11151c;
+  --fg-dim: #5b6472;
+  --fg-faint: #8993a1;
+  --accent: #0e7c86;
+  --accent-fg: #ffffff;
+  --status-private: #9a6400;
+  --status-private-bg: #fbf0da;
+  --status-public: #0e7c86;
+  --status-public-bg: #e3f3f3;
+  --mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --sans: 'IBM Plex Sans', system-ui, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0a0d12;
+    --surface: #11151c;
+    --surface-2: #161b24;
+    --border: #262d3a;
+    --fg: #e7eaef;
+    --fg-dim: #96a1b0;
+    --fg-faint: #5f6b7a;
+    --accent: #4fd1d9;
+    --accent-fg: #06181a;
+    --status-private: #f0b429;
+    --status-private-bg: #241c0a;
+    --status-public: #4fd1d9;
+    --status-public-bg: #0c2224;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0a0d12;
+  --surface: #11151c;
+  --surface-2: #161b24;
+  --border: #262d3a;
+  --fg: #e7eaef;
+  --fg-dim: #96a1b0;
+  --fg-faint: #5f6b7a;
+  --accent: #4fd1d9;
+  --accent-fg: #06181a;
+  --status-private: #f0b429;
+  --status-private-bg: #241c0a;
+  --status-public: #4fd1d9;
+  --status-public-bg: #0c2224;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 880px; margin: 0 auto; padding-block: 56px 96px; }
+a { color: var(--accent); }
+h1, h2, h3 { font-family: var(--mono); font-weight: 600; text-wrap: balance; letter-spacing: -0.01em; }
+code, .mono { font-family: var(--mono); }
+
+/* ---------- header ---------- */
+header.hero { margin-bottom: 64px; }
+.eyebrow {
+  font-family: var(--mono); font-size: 13px; color: var(--accent);
+  letter-spacing: 0.08em; text-transform: uppercase; margin: 0 0 10px;
+}
+h1.name { font-size: clamp(28px, 5vw, 40px); margin: 0 0 12px; }
+.tagline { color: var(--fg-dim); font-size: 17px; max-width: 62ch; margin: 0 0 22px; }
+.contact-row { display: flex; flex-wrap: wrap; gap: 10px 18px; font-family: var(--mono); font-size: 13.5px; }
+.contact-row a, .contact-row span { color: var(--fg-dim); text-decoration: none; }
+.contact-row a:hover { color: var(--accent); }
+
+/* ---------- section ---------- */
+section.group { margin-bottom: 56px; }
+.group-head {
+  display: flex; align-items: baseline; gap: 14px;
+  border-bottom: 1px solid var(--border); padding-bottom: 10px; margin-bottom: 22px;
+}
+.group-head .idx { font-family: var(--mono); color: var(--fg-faint); font-size: 13px; }
+.group-head h2 { font-size: 15px; margin: 0; letter-spacing: 0.06em; text-transform: uppercase; }
+.group-note { color: var(--fg-faint); font-size: 13.5px; margin: -14px 0 20px; max-width: 70ch; }
+
+/* ---------- card ---------- */
+.card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+  padding: 20px 22px; margin-bottom: 16px;
+}
+.card-top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px 16px; margin-bottom: 8px; }
+.card-title { font-size: 17.5px; margin: 0; }
+.card-title .role { color: var(--fg-faint); font-weight: 400; font-size: 14px; display: block; margin-top: 2px; font-family: var(--sans); }
+.status {
+  font-family: var(--mono); font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase;
+  padding: 3px 9px; border-radius: 99px; white-space: nowrap; flex-shrink: 0;
+}
+.status.public { color: var(--status-public); background: var(--status-public-bg); }
+.status.private { color: var(--status-private); background: var(--status-private-bg); }
+.one-liner { margin: 0 0 12px; color: var(--fg); }
+.highlights { margin: 0 0 14px; padding-left: 20px; color: var(--fg-dim); font-size: 14.5px; }
+.highlights li { margin-bottom: 5px; }
+.stack { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.tag {
+  font-family: var(--mono); font-size: 11.5px; color: var(--fg-dim); background: var(--surface-2);
+  border: 1px solid var(--border); padding: 3px 8px; border-radius: 5px;
+}
+.card-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 13.5px; }
+.card-foot a { font-family: var(--mono); text-decoration: none; }
+.card-foot a:hover { text-decoration: underline; }
+.credit { color: var(--fg-faint); font-size: 13px; }
+
+/* ---------- compact list (learning section) ---------- */
+.compact { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+.compact-item { padding: 14px 20px; border-bottom: 1px solid var(--border); display: flex; gap: 16px; flex-wrap: wrap; justify-content: space-between; align-items: baseline; }
+.compact-item:last-child { border-bottom: none; }
+.compact-item h3 { font-size: 14.5px; margin: 0 0 4px; }
+.compact-item p { margin: 0; color: var(--fg-dim); font-size: 13.5px; max-width: 56ch; }
+.compact-item a { font-family: var(--mono); font-size: 12.5px; white-space: nowrap; text-decoration: none; flex-shrink: 0; }
+.compact-item a:hover { text-decoration: underline; }
+
+footer { margin-top: 72px; padding-top: 24px; border-top: 1px solid var(--border); color: var(--fg-faint); font-size: 13px; font-family: var(--mono); }
+
+@media (max-width: 480px) {
+  .wrap { padding-block: 36px 64px; }
+  .card { padding: 16px; }
+}
+</style>
+
+<div class="wrap">
+
+  <header class="hero">
+    <p class="eyebrow">AI / ML &amp; Computer-Vision Engineer</p>
+    <h1 class="name">Mohamed Hafez</h1>
+    <p class="tagline">I build the infrastructure under computer-vision and speech systems — transport layers, device-protocol adapters, and detection pipelines designed around strict boundaries, swappable adapters, and measured results instead of assumed ones.</p>
+    <div class="contact-row">
+      <a href="https://github.com/hep1998630">github.com/hep1998630</a>
+      <span>mohamad1998630@gmail.com</span>
+    </div>
+  </header>
+
+  <section class="group" id="systems">
+    <div class="group-head"><span class="idx">01</span><h2>Systems &amp; Infrastructure</h2></div>
+    <p class="group-note">Transport-layer and protocol-adapter work — the boundary code that application-level detection, recognition, and ASR logic sits on top of. Several of these were built for a single client engagement; repos containing that client's own documents stay private, but the architecture and decisions are not confidential and are described in full below.</p>
+
+    <div class="card">
+      <div class="card-top">
+        <h3 class="card-title">LPR<span class="role">License-plate recognition pipeline</span></h3>
+        <span class="status public">Public</span>
+      </div>
+      <p class="one-liner">An end-to-end license-plate-recognition pipeline — vehicle detection → multi-object tracking → plate detection → rectification → character recognition → cross-frame consensus — built around two orthogonal, independently swappable ports and validated with measured, honestly-reported results rather than a demo-only accuracy number.</p>
+      <ul class="highlights">
+        <li>Diagnosed a 2× read-count gap between CPU and GPU inference on identical footage to a single root cause — a 49ms-per-frame pure-numpy image resize — and fixed it so the live service matches an offline replay of the same frames exactly, frame for frame.</li>
+        <li>A consensus policy that explicitly trades one fewer read for zero confidently-wrong reads, because a wrong read is worse than a missed one for this use case.</li>
+        <li>Two orthogonal ports — <em>what</em> reads the plate vs. <em>where/how</em> any model runs — each proven swappable by a standing contract test that fails if the pipeline ever imports a concrete implementation directly.</li>
+      </ul>
+      <div class="stack">
+        <span class="tag">Python</span><span class="tag">YOLOX</span><span class="tag">YOLOv9</span><span class="tag">ByteTrack</span><span class="tag">ONNX Runtime / TensorRT / Triton</span>
+      </div>
+      <div class="card-foot"><a href="https://github.com/hep1998630/hep-lpr">github.com/hep1998630/hep-lpr →</a></div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <h3 class="card-title">AI Surveillance Detection Service<span class="role">On-prem multi-camera intrusion detection</span></h3>
+        <span class="status private">Private — case study</span>
+      </div>
+      <p class="one-liner">An on-premises AI surveillance service: restricted-zone intrusion detection across multiple cameras, with live annotated streaming, evidence capture, and structured event emission — built to integrate with a dashboard and a face-recognition product that neither existed yet when the detection core was built.</p>
+      <ul class="highlights">
+        <li>Every undecided external integration (event transport, config source, evidence storage, the eventual face-recognition system) isolated behind a port with a working local adapter, so each later integration became one adapter swap, never a detection-logic rewrite.</li>
+        <li>Hot-reloadable per-camera zone configuration with monotonic version bumps — editing a zone polygon changes live behavior with no restart, and an invalid edit is rejected loudly rather than silently degrading.</li>
+        <li>Dwell/cooldown logic (presence across N of M frames, per-zone debounce) to kill flicker false-positives without emitting an event per frame.</li>
+        <li>GPU-first inference (ONNX Runtime / TensorRT) with automatic CPU fallback, defended by a build-time assertion that fails the image if a dependency silently strips GStreamer out of OpenCV.</li>
+      </ul>
+      <div class="stack">
+        <span class="tag">Python</span><span class="tag">ONNX Runtime / TensorRT</span><span class="tag">YOLOX</span><span class="tag">Multi-object tracking</span><span class="tag">Docker</span><span class="tag">MediaMTX</span>
+      </div>
+      <div class="card-foot"><span class="credit">Client-engagement project — repo contains the client's own requirements documents, so it stays private. Architecture above is the full account.</span></div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <h3 class="card-title">vstream<span class="role">Video transport framework</span></h3>
+        <span class="status private">Private — case study</span>
+      </div>
+      <p class="one-liner">Owns the entire video-transport boundary of a computer-vision system: decode, hardware-accelerated encode, reconnection, and health — so application code only ever writes detection and annotation logic, never a GStreamer pipeline string.</p>
+      <ul class="highlights">
+        <li>Hardware encoder is <strong>discovered at runtime</strong>, not hardcoded — probes a priority list (Jetson NVENC → x86 dGPU NVENC → software x264) and falls back automatically, so the same image runs unmodified across old and new GPUs.</li>
+        <li>Version provenance pinned to a single source of truth: one git tag drives the Docker image tag, the installed package version, and the OCI image labels simultaneously, and the build fails if they disagree.</li>
+        <li>Strict dependency discipline — never lets a dependency pull in a non-GStreamer OpenCV wheel or shadow Jetson's accelerated numpy build, enforced with a build-time assertion rather than a runtime surprise.</li>
+      </ul>
+      <div class="stack">
+        <span class="tag">Python</span><span class="tag">GStreamer</span><span class="tag">OpenCV</span><span class="tag">NVDEC/NVENC</span><span class="tag">Docker</span><span class="tag">MediaMTX</span>
+      </div>
+      <div class="card-foot"><span class="credit">Code private — architecture and decisions above are the full public account.</span></div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <h3 class="card-title">Face-Recognition Camera Protocol Adapter<span class="role">Vendor device-protocol integration</span></h3>
+        <span class="status private">Private — case study</span>
+      </div>
+      <p class="one-liner">A device-protocol adapter that speaks a vendor's proprietary wire protocol to third-party face-recognition IP cameras over MQTT and HTTP, and translates it into normalized, versioned events — the only component in the system that knows the vendor's wire format exists.</p>
+      <ul class="highlights">
+        <li>Reverse-engineered the real device behavior against the vendor's own documentation and found it wrong or incomplete in several places: a request schema that rejects the vendor's own documented nesting, a config flag whose write and read-back are inverted independently of each other, and a "stable" record ID that actually resets on every reconnect.</li>
+        <li>Enforced at-least-once delivery under a hard ~10-second device-side ack deadline — persist-then-ack, dedup on the field that is genuinely stable (not the one that looked stable), never ack optimistically.</li>
+        <li>One serialized command queue per device after finding that concurrent enrollment calls were undocumented but unsafe to parallelize.</li>
+      </ul>
+      <div class="stack">
+        <span class="tag">Python</span><span class="tag">MQTT</span><span class="tag">HTTP</span><span class="tag">Pydantic</span>
+      </div>
+      <div class="card-foot"><span class="credit">Repo contains the vendor's proprietary protocol documentation (their IP, not mine) — stays private regardless of client confidentiality.</span></div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <h3 class="card-title">Clinical Scribe<span class="role">On-prem clinical documentation pipeline</span></h3>
+        <span class="status private">Private — case study</span>
+      </div>
+      <p class="one-liner">Turns a recorded doctor–patient encounter into a draft clinical note for physician review and approval before anything reaches the EHR — batch, not streaming, and fully on-premises end to end.</p>
+      <ul class="highlights">
+        <li>The production medical speech-recognition model was gated on clinical speech data that didn't exist yet, so the ASR interface was frozen first and the <em>entire</em> pipeline built against it today, running on a real open-weights model as a placeholder — not a mock — so the system is demoable end to end before the production model exists.</li>
+        <li>Physician approval is structural, not a UI nicety: it sits directly on the only path to the EHR, and nothing is ever written to it autonomously.</li>
+        <li>Strict on-prem boundary — no cloud ASR or LLM call anywhere in the patient-data path, enforced by a build-time check that fails the image if any cloud credential is present in its environment.</li>
+        <li>A standing contract test proves the pipeline imports no concrete ASR adapter, so swapping in the production model later is a one-line config change, not a rewrite.</li>
+      </ul>
+      <div class="stack">
+        <span class="tag">Python</span><span class="tag">Whisper</span><span class="tag">pyannote</span><span class="tag">Local LLM</span><span class="tag">FHIR/HL7 stub</span><span class="tag">Docker</span>
+      </div>
+      <div class="card-foot"><span class="credit">Kept private by preference — architecture above is the full public account.</span></div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <h3 class="card-title">astream<span class="role">Audio transport framework</span></h3>
+        <span class="status public">Public</span>
+      </div>
+      <p class="one-liner">The audio analog of vstream: captures RTSP / microphone / file audio into canonical 16 kHz mono float32 PCM and stops there — serving a continuous low-latency keyword-alerting consumer and a session-based transcription consumer from the exact same transport, neither aware the other exists.</p>
+      <ul class="highlights">
+        <li>Strictly in-only and non-leaky: no ASR, no feature extraction, no model of any kind inside the boundary — the hardest discipline to hold onto, documented and enforced.</li>
+        <li>Exact <code>int16 → float32</code> conversion (divide by 32768, not 32767) so the range maps losslessly with no clipping and no DC offset — the exact class of bug this package exists to eliminate.</li>
+        <li>A structural (Python <code>Protocol</code>-based) voice-activity gate: any object with two methods works, with zero hard dependency on a VAD library.</li>
+      </ul>
+      <div class="stack">
+        <span class="tag">Python</span><span class="tag">GStreamer / PyGObject</span><span class="tag">numpy</span><span class="tag">pytest</span><span class="tag">Docker</span>
+      </div>
+      <div class="card-foot"><a href="https://github.com/hep1998630/astream">github.com/hep1998630/astream →</a></div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <h3 class="card-title">LPR Annotation Tool<span class="role">Plate-corner labeling tool</span></h3>
+        <span class="status public">Public</span>
+      </div>
+      <p class="one-liner">The data-labeling half of the LPR project above — a SAM-assisted (with a classical-CV fallback, no download required) tool for labeling license-plate corner keypoints, with auto / manual / review modes and export to YOLO-keypoint, JSON, or CSV.</p>
+      <div class="stack">
+        <span class="tag">Python</span><span class="tag">OpenCV</span><span class="tag">Segment Anything</span>
+      </div>
+      <div class="card-foot"><a href="https://github.com/hep1998630/lpr">github.com/hep1998630/lpr →</a></div>
+    </div>
+  </section>
+
+  <section class="group" id="products">
+    <div class="group-head"><span class="idx">02</span><h2>Applied ML Products</h2></div>
+
+    <div class="card">
+      <div class="card-top">
+        <h3 class="card-title">doc-mind<span class="role">Bilingual document-understanding pipeline</span></h3>
+        <span class="status public">Public</span>
+      </div>
+      <p class="one-liner">Extracts structured fields and line items from invoice and receipt images, built for bilingual Arabic/English business documents, behind one interface that swaps between a direct vision-language-model pipeline and a classical OCR-then-LLM pipeline.</p>
+      <ul class="highlights">
+        <li>Ran a 17-configuration benchmark across both pipeline approaches on 21 verified Arabic invoices and picked the shipped model on a measured speed/cost/accuracy tradeoff — the VLM approach beat OCR+LLM by roughly 25–30 points of field accuracy.</li>
+        <li>Both pipeline modes share one interface, so the production engine is a configuration change, not a rewrite.</li>
+      </ul>
+      <div class="stack">
+        <span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">PaddleOCR</span><span class="tag">YOLO layout detection</span><span class="tag">VLM / LLM (pluggable)</span>
+      </div>
+      <div class="card-foot"><a href="https://github.com/hep1998630/doc-mind">github.com/hep1998630/doc-mind →</a></div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <h3 class="card-title">family<span class="role">Family-tree visualization app</span></h3>
+        <span class="status public">Public</span>
+      </div>
+      <p class="one-liner">An interactive family-tree editor and viewer — canvas-based layout with zoom/pan/search, profile editing, and a minimap — for browsing and maintaining a large family tree.</p>
+      <div class="stack">
+        <span class="tag">Next.js</span><span class="tag">React</span><span class="tag">TypeScript</span>
+      </div>
+      <div class="card-foot">
+        <a href="https://github.com/abualmun/family">github.com/abualmun/family →</a>
+        <span class="credit">Co-developed — hosted under a collaborator's account.</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <h3 class="card-title">ai_toolbox<span class="role">CV / ML utility toolkit</span></h3>
+        <span class="status public">Public</span>
+      </div>
+      <p class="one-liner">A working set of reusable scripts for everyday computer-vision and ML engineering: frame extraction, train/test splitting, YOLO inference and label tooling, classifier fine-tuning and inference, dataset augmentation, and a multi-threaded queue pattern for pushing live results to a dashboard.</p>
+      <div class="stack">
+        <span class="tag">Python</span><span class="tag">OpenCV</span><span class="tag">PyTorch</span><span class="tag">YOLOv5</span><span class="tag">Transformers</span>
+      </div>
+      <div class="card-foot"><a href="https://github.com/hep1998630/ai_toolbox">github.com/hep1998630/ai_toolbox →</a></div>
+    </div>
+  </section>
+
+  <section class="group" id="open-source">
+    <div class="group-head"><span class="idx">03</span><h2>Original Work on Open-Source Bases</h2></div>
+    <p class="group-note">Deployment and integration work built on top of other researchers' published models — credited explicitly below.</p>
+
+    <div class="card">
+      <div class="card-top">
+        <h3 class="card-title">Real-ESRGAN on AWS<span class="role">Deployment pipeline + writeup</span></h3>
+        <span class="status public">Public</span>
+      </div>
+      <p class="one-liner">A full AWS deployment of Real-ESRGAN (image/video super-resolution) — EC2 and SageMaker packaging, endpoint setup, and a complete walkthrough blogpost.</p>
+      <div class="stack">
+        <span class="tag">AWS EC2 / SageMaker</span><span class="tag">PyTorch</span><span class="tag">Docker</span>
+      </div>
+      <div class="card-foot">
+        <a href="https://github.com/hep1998630/Real-ESRGAN-aws">github.com/hep1998630/Real-ESRGAN-aws →</a>
+        <span class="credit">Model &amp; training code: Xintao Wang et al. (upstream). Deployment pipeline &amp; blogpost: original.</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <h3 class="card-title">AILE<span class="role">English speaking &amp; writing evaluator</span></h3>
+        <span class="status public">Public</span>
+      </div>
+      <p class="one-liner">A full-stack app that evaluates spoken and written English-practice submissions and returns structured feedback and history.</p>
+      <div class="stack">
+        <span class="tag">Python backend</span><span class="tag">React frontend</span>
+      </div>
+      <div class="card-foot">
+        <a href="https://github.com/hep1998630/AILE-English-Educator">github.com/hep1998630/AILE-English-Educator →</a>
+        <span class="credit">Backend (speaking/writing evaluation API): original. Frontend UI: built by a collaborator.</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="group" id="learning">
+    <div class="group-head"><span class="idx">04</span><h2>Learning &amp; Fundamentals</h2></div>
+    <p class="group-note">Coursework projects (AWS ML Engineer / Udacity nanodegrees and self-directed study) — kept for breadth, not presented as production work.</p>
+    <div class="compact">
+      <div class="compact-item">
+        <div><h3>Image Classification on AWS SageMaker</h3><p>Transfer-learned EfficientNet-B2 with SageMaker hyperparameter tuning, debugging, and profiling.</p></div>
+        <a href="https://github.com/hep1998630/image-classification-sagemaker">repo →</a>
+      </div>
+      <div class="compact-item">
+        <div><h3>AWS ML Workflow</h3><p>A Lambda + Step Functions machine-learning pipeline.</p></div>
+        <a href="https://github.com/hep1998630/udacity-aws-mlworkflow">repo →</a>
+      </div>
+      <div class="compact-item">
+        <div><h3>Customer Churn Prediction</h3><p>Refactored a churn-prediction notebook into a tested, logged library (logistic regression + random forest).</p></div>
+        <a href="https://github.com/hep1998630/customer_churn">repo →</a>
+      </div>
+      <div class="compact-item">
+        <div><h3>Face Generation with GANs</h3><p>DCGAN-based face generation trained on CelebA.</p></div>
+        <a href="https://github.com/hep1998630/face_generation">repo →</a>
+      </div>
+      <div class="compact-item">
+        <div><h3>Landmark Classification</h3><p>CNN-from-scratch vs. transfer-learning (ResNet) comparison on landmark images.</p></div>
+        <a href="https://github.com/hep1998630/landmark_classification">repo →</a>
+      </div>
+      <div class="compact-item">
+        <div><h3>Visual Question Answering</h3><p>CNN + LSTM VQA pipeline, planned with a path to a multilingual (Arabic) extension.</p></div>
+        <a href="https://github.com/hep1998630/vqa">repo →</a>
+      </div>
+      <div class="compact-item">
+        <div><h3>PyTorch Models on SageMaker</h3><p>Tutorial and example code for packaging and deploying a PyTorch model to a SageMaker endpoint via MLflow.</p></div>
+        <a href="https://github.com/hep1998630/pytorch-sagemaker-deployment">repo →</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>github.com/hep1998630 · mohamad1998630@gmail.com</p>
+  </footer>
+
+</div>
